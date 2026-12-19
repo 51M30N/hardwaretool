@@ -7,31 +7,32 @@
 :root{--bg:#0e0e0c;--ink:#ebe8dc;--muted:#a39f90;--line:#35342e;--accent:#ffff00;--code:#26251f;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "JetBrains Mono","IBM Plex Mono","Cascadia Code",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
-.page{max-width:860px;margin:0 auto;padding:48px 20px 56px}
+.page{max-width:860px;margin:0 auto;padding:24px 20px 20px}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.logo{display:inline-block}.logo img{display:block;width:min(320px,70vw);height:auto}
-h1{font-size:15px;font-weight:400;color:var(--muted);margin:22px 0 0}
-section{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:8px}
-h2{font-size:22px;line-height:1.3;margin:0 0 14px;text-wrap:balance}
-h3{font-size:15px;margin:30px 0 6px;color:var(--ink)}
+.logo{display:inline-block}.logo img{display:block;width:min(240px,60vw);height:auto}
+h1{font-size:15px;font-weight:400;color:var(--muted);margin:10px 0 0}
+section{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;scroll-margin-top:8px}
+h2{font-size:20px;line-height:1.3;margin:0 0 2px;text-wrap:balance}
+h3{font-size:15px;margin:0;color:var(--ink)}
 ul.lignes{list-style:none;margin:0;padding:0}
-.lignes li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lignes li{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;padding:7px 0;border-bottom:1px solid var(--line)}.lignes li:last-child{border-bottom:0}
 .lignes li>div:first-child{min-width:0}.lignes span,.lignes small{display:block;color:var(--muted);font-size:13.5px}.lignes small{font-size:12.5px}
 .liens{display:flex;flex-wrap:wrap;gap:4px 18px;flex:none}.liens a{padding:4px 0}
 .gros a{font-size:17px;font-weight:600}
 .texte p,.texte li{max-width:72ch}.texte p{margin:8px 0}.texte ul{margin:8px 0;padding-left:20px}.texte li{margin:7px 0}.texte li::marker{color:var(--accent)}
 code{font:inherit;font-size:.93em;background:var(--code);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
-summary{display:flex;align-items:baseline;gap:14px;cursor:pointer;list-style:none;padding:4px 0}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1.3;width:1ch;flex:none}details[open]>summary::after{content:"−"}
-summary h2{margin:0}summary:hover h2{color:var(--accent)}
+summary{display:flex;align-items:baseline;gap:14px;cursor:pointer;list-style:none;padding:2px 0}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1.3;width:1ch;flex:none}details[open]>summary::after{content:"−"}
+summary h2{margin:0}summary:hover :is(h2,h3){color:var(--accent)}
 /* un cran de retrait par niveau : section > catégorie > machine > description */
 section{--cran:28px}
-section>ul.lignes,section details>h3{margin-left:var(--cran)}
-section[id] details>ul,section[id] details>p{margin-left:calc(var(--cran)*2)}
+section>ul.lignes,.cat{margin-left:var(--cran)}
+section[id] .cat>ul,section[id] .cat>p{margin-left:var(--cran)}
+.cat>summary{padding:5px 0}.cat>summary::after{font-size:16px}.cat[open]{padding-bottom:10px}
 .lignes span,.lignes small{padding-left:var(--cran)}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px}
-@media(max-width:620px){section{--cran:16px}.liens{padding-left:var(--cran)}.page{padding-top:28px}.lignes li{flex-direction:column}.liens a{padding:6px 0}}
+footer{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:13.5px}
+@media(max-width:620px){section{--cran:16px}.liens{padding-left:var(--cran)}.page{padding-top:16px}.lignes li{flex-direction:column}.liens a{padding:6px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><div class="page">
 <header>

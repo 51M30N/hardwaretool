@@ -1,5 +1,5 @@
 """Fabrique ../index.html. Pour mettre à jour une version ou un lien : modifier MACHINES puis python3 build.py"""
-import base64, io
+import base64, io, re
 from pathlib import Path
 from PIL import Image
 doc = lambda i: f"https://docs.google.com/document/d/{i}/edit"
@@ -44,6 +44,8 @@ for cat, l in MACHINES:
 m += '<h3>Firmware, flash et autres</h3><ul class="lignes">' + "".join(
     f'<li><div><a href="{u}">{e(n)}</a><span>{e(d)}</span></div></li>' for n, d, u in AUTRES) + "</ul>"
 h = Path("modele.html").read_text()
-for k, v in {"@@LOGO@@": png("logo.png", 720), "@@ICONE@@": png("picto.png", 64), "@@MACHINES@@": m, "@@SYSTEME@@": Path("systeme.html").read_text()}.items():
+# chaque <h3> et ce qui le suit devient un bloc repliable
+plier = lambda t: re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", r'<details class="cat"><summary><h3>\1</h3></summary>\2</details>', t, flags=re.S)
+for k, v in {"@@LOGO@@": png("logo.png", 720), "@@ICONE@@": png("picto.png", 64), "@@MACHINES@@": plier(m), "@@SYSTEME@@": plier(Path("systeme.html").read_text())}.items():
     h = h.replace(k, v)
 Path("../index.html").write_text(h)
