@@ -1,0 +1,52 @@
+<h3>Principe</h3>
+<p>Chaque objet hardwareOSC est un petit module autonome (ESP8266, ou ESP32) qui communique en OSC sur le réseau. Il n'y a ni logiciel propriétaire ni pilote à installer : tout logiciel ou console qui envoie et reçoit de l'OSC peut piloter les objets, et les objets peuvent se piloter entre eux.</p>
+<p>Chaque objet a une page web de configuration (réseau, assignations, mémoires, hostname, version du firmware dans Tools), accessible depuis un navigateur à son adresse IP.</p>
+<h3>Le réseau</h3>
+<ul>
+<li><b>Réseau existant</b> : les objets rejoignent le WiFi de la régie (configuration une seule fois par le portail WiFi de l'objet, mot de passe <code>password</code>). La FS8 peut aussi être branchée en Ethernet (RJ45, PoE).</li>
+<li><b>Réseau autonome</b> : certains objets créent eux-mêmes un réseau WiFi, sans box ni routeur (BOITACLIK en mode local-AP, Sniffer en mode AP, PixLed version AP, EOS server app en mode AP). Leur adresse est alors <code>192.168.4.1</code>, 8 appareils au maximum.</li>
+<li>Chaque objet porte un <b>hostname</b> (nom réglable dans Tools &gt; Hostname). Deux objets d'un même réseau doivent avoir des hostnames différents.</li>
+</ul>
+<h3>Les ports et les messages communs</h3>
+<ul>
+<li>Chaque objet <b>écoute sur le port 8888</b>.</li>
+<li>Il <b>répond et s'annonce sur le port 8889</b>, en broadcast par défaut (adresse réglable).</li>
+<li>Au démarrage, chaque objet s'annonce : <code>/CTRL/StuART_%type/%hostname/helloworld %ip %port</code>.</li>
+<li>Commandes communes à tous les objets :
+<ul>
+<li><code>/helloworld</code> : l'objet renvoie son annonce (utile pour trouver son adresse IP) ;</li>
+<li><code>/restartAP</code> : l'objet oublie le réseau WiFi et revient au portail de configuration ;</li>
+<li><code>/memory/record</code>, <code>/memory/recall</code>, <code>/memory/list</code>, <code>/memory/delete</code> : mémoires internes (sur les objets qui en ont) ;</li>
+<li><code>/autostart 1 | 0</code> : état rappelé au démarrage ;</li>
+<li><code>/network/...</code> : adresses et ports de destination.</li>
+</ul></li>
+</ul>
+<h3>Les trois destinations d'un contrôleur</h3>
+<p>Les contrôleurs (BOITACLIK, FS8) séparent leurs messages en trois flux, chacun avec son adresse IP et son port :</p>
+<ul>
+<li><b>isolé</b> : les actions sur les boutons et encodeurs, vers le logiciel ou l'objet piloté ;</li>
+<li><b>control</b> : les retours d'information (mémoire rappelée, liste, état), à suivre avec Protokol ou le Sniffer ;</li>
+<li><b>groupe</b> : l'état de tous les boutons en un seul message (désactivé par défaut, utilisation en débogage).</li>
+</ul>
+<h3>Les objets entre eux</h3>
+<ul>
+<li><b>Contrôleur → récepteur</b> : une BOITACLIK ou une FS8 peut viser directement un objet récepteur en réglant son adresse isolée sur l'IP de l'objet, port 8888. Exemples d'assignations : <code>/PROGRAM +</code> sur un PixLed, <code>/playMP3</code> sur une BOITAMP3, <code>/moveto plus</code> sur un Steppers, <code>/memory/recall %nom</code> sur n'importe quel objet (un contrôleur envoie un seul argument par message).</li>
+<li><b>localPreset</b> : un bouton de contrôleur peut rappeler une mémoire du contrôleur lui-même, pour changer de page d'assignations sans logiciel.</li>
+<li><b>BOITADMX → PixLed</b> : le forward de la BOITADMX recopie son univers DMX en <code>/dmx/universe</code> vers une autre BOITADMX ou un PixLed, qui l'affiche sur ses pixels.</li>
+<li><b>Sniffer</b> : il dresse la table des objets présents (nom, IP, mémoire active), affiche le journal des messages et joue des séquences de messages vers les objets (spectacle automatique, vitrine, exposition), avec lancement au démarrage. Il peut renvoyer leur dernière mémoire aux objets qui redémarrent (restoreDevice).</li>
+<li><b>EOS server app</b> : une FS8 ou une BOITACLIK pilote l'application en OSC (port 8889 de l'application), qui pilote à son tour ETC Eos / Nomad en TCP (port 3032). Les encodeurs deviennent les wheels et les faders de la console.</li>
+<li><b>Sonar</b> : il envoie la distance mesurée en continu vers l'adresse control, pour déclencher ou moduler un son, une lumière ou une vidéo dans le logiciel qui la reçoit.</li>
+</ul>
+<h3>Avec les logiciels existants</h3>
+<ul>
+<li><b>D::Light</b> : mémoires recommandées et exemples .sho dans la notice BOITACLIK &amp; FS8.</li>
+<li><b>ETC Eos / Nomad</b> : par l'EOS server app.</li>
+<li><b>Millumin</b> : messages OSC documentés par Millumin, à assigner aux boutons et encodeurs.</li>
+<li><b>Protokol</b> (hexler) : écoute du port 8889 pour voir les annonces et les retours, trouver l'adresse IP d'un objet.</li>
+<li><b>Châtaigne, Companion, Usine, et tout logiciel OSC</b> (TouchDesigner, Pure Data, Max, QLab…) : envoyer les commandes de la notice de l'objet à son IP sur le port 8888, écouter le port 8889 pour les retours.</li>
+<li><b>OLA</b> Open Lighting Architecture</li>
+</ul>
+<h3>Fichiers mémoire</h3>
+<p>Les mémoires se téléchargent et se téléversent depuis la page web de chaque objet (Download / Upload Memory). Des mémoires d'exemple sont fournies dans les notices (memoryFiles-BOITACLIK, memoryFiles-FS8, mémoires D::Light, memory-EosAPP, mémoires PixLed).</p>
+<h3>Fabrication</h3>
+<p>Boîtiers et supports à imprimer : <a href="https://www.thingiverse.com/thing:4720877">thingiverse.com/thing:4720877</a> et les liens 3D de chaque notice.</p>
