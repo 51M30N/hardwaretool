@@ -23,10 +23,15 @@ ul.lignes{list-style:none;margin:0;padding:0}
 .texte p,.texte li{max-width:72ch}.texte p{margin:8px 0}.texte ul{margin:8px 0;padding-left:20px}.texte li{margin:7px 0}.texte li::marker{color:var(--accent)}
 code{font:inherit;font-size:.93em;background:var(--code);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
 summary{display:flex;align-items:baseline;gap:14px;cursor:pointer;list-style:none;padding:4px 0}summary::-webkit-details-marker{display:none}
-summary::before{content:"+";color:var(--accent);font-size:22px;line-height:1.3;width:1ch;flex:none}details[open]>summary::before{content:"−"}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1.3;width:1ch;flex:none}details[open]>summary::after{content:"−"}
 summary h2{margin:0}summary:hover h2{color:var(--accent)}
+/* un cran de retrait par niveau : section > catégorie > machine > description */
+section{--cran:28px}
+section>ul.lignes,section details>h3{margin-left:var(--cran)}
+section[id] details>ul,section[id] details>p{margin-left:calc(var(--cran)*2)}
+.lignes span,.lignes small{padding-left:var(--cran)}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px}
-@media(max-width:620px){.page{padding-top:28px}.lignes li{flex-direction:column}.liens a{padding:6px 0}}
+@media(max-width:620px){section{--cran:16px}.liens{padding-left:var(--cran)}.page{padding-top:28px}.lignes li{flex-direction:column}.liens a{padding:6px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><div class="page">
 <header>
