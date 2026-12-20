@@ -1,6 +1,6 @@
 # Outils en ligne hardwareOSC
 
-Page d'accueil des outils en ligne, simulateurs, notices et firmwares : https://tools.hardwareosc.com
+Page d'accueil des outils en ligne, simulateurs, formation, notices et firmwares : https://tools.hardwareosc.com
 
 `index.html` est fabriqué par `python3 build.py` (à lancer dans `sources/`, demande Pillow), ne pas le modifier à la main.
 
