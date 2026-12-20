@@ -28,7 +28,6 @@ AUTRES = [
  ("FS8 Update firmware", "mise à jour de la FS8 (ESP32, adresse 0x10000)", doc(FU)),
  ("Alimentation batterie LiPo / Li-Ion", "", doc("1qfn22HvZfgdCMXZGJ0vvy8n-FxIECahC2yhF0FB3X20")),
  ("dmx2osc", "notice d'utilisation (Windows et Mac)", doc("1N5K3pIDzy5hSG9_8OIqXB5lRro3EOYkHBp8C39Hibr8")),
- ("00-PUBLICATION", "le dossier de toutes les ressources", dos("1E5M9_LInxftDzM36pVX1PheYn_o75Ibl")),
 ]
 e = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
 def png(f, w):
@@ -41,8 +40,8 @@ for cat, l in MACHINES:
         liens = "".join(f'<a href="{doc(i)}" aria-label="{t} {n}">{t}</a>' for t, i in nots)
         m += f'<li><div><b>{n}</b><span>{e(d)}</span><small>version {e(v)}</small></div><div class="liens">{liens}<a href="{dos(f)}" aria-label="Firmware {n}">Firmware</a></div></li>'
     m += "</ul>"
-m += '<h3>Firmware, flash et autres</h3><ul class="lignes">' + "".join(
-    f'<li><div><a href="{u}">{e(n)}</a><span>{e(d)}</span></div></li>' for n, d, u in AUTRES) + "</ul>"
+m += '<h3>Firmware, flash et autres</h3><ul class="lignes cote">' + "".join(
+    f'<li><div><a href="{u}">{e(n)}</a>{f"<span>{e(d)}</span>" if d else ""}</div></li>' for n, d, u in AUTRES) + "</ul>"
 h = Path("modele.html").read_text()
 # chaque <h3> et ce qui le suit devient un bloc repliable
 plier = lambda t: re.sub(r"<h3>(.*?)</h3>(.*?)(?=<h3>|\Z)", r'<details class="cat"><summary><h3>\1</h3></summary>\2</details>', t, flags=re.S)
